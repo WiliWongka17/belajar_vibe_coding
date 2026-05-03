@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use App\Models\Student;
-use Illuminate\Http\Request;
+use Illuminate\Http\Request as HttpRequest;
 
 class AdminController extends Controller
 {
@@ -15,14 +15,14 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('countdownDate', 'students'));
     }
 
-    public function updateCountdown(Request $request)
+    public function updateCountdown(HttpRequest $request)
     {
         $request->validate(['countdown_date' => 'required|date']);
         Setting::updateOrCreate(['key' => 'countdown_date'], ['value' => $request->countdown_date]);
         return back()->with('status', 'countdown-updated');
     }
 
-    public function importCsv(Request $request)
+    public function importCsv(HttpRequest $request)
     {
         $request->validate(['csv_file' => 'required|file']);
         

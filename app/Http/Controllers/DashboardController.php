@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use App\Models\Student;
-use Illuminate\Http\Request;
+use Illuminate\Http\Request as HttpRequest;
 
 class DashboardController extends Controller
 {
@@ -14,7 +14,7 @@ class DashboardController extends Controller
         return view('welcome', compact('countdownDate'));
     }
 
-    public function search(Request $request)
+    public function search(HttpRequest $request)
     {
         $request->validate(['nis' => 'required']);
         $student = Student::where('nis', $request->nis)->first();
